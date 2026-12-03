@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Hubby 🩵</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #092540;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ================= PAGE 1: EXPENSIVE CRYSTAL-BLUE LUXURY ================= */
+    #page1 {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background-color: #6bc4f7;
+      background-image:
+        linear-gradient(128deg,
+          rgba(255, 255, 255, 0.56) 0%,
+          rgba(255, 255, 255, 0.12) 24%,
+          rgba(255, 255, 255, 0.0) 48%,
+          rgba(255, 255, 255, 0.36) 67%,
+          rgba(255, 255, 255, 0.06) 100%),
+        radial-gradient(circle at 20% 16%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0) 44%),
+        radial-gradient(circle at 82% 82%, rgba(214, 245, 255, 0.55) 0%, rgba(255, 255, 255, 0) 46%),
+        linear-gradient(165deg, #79cef9 0%, #5ebcf2 52%, #47a9e6 100%);
+      box-shadow: inset 0 0 110px rgba(255, 255, 255, 0.72);
+      transition: opacity 0.65s ease;
+    }
+
+    #page1::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      background: linear-gradient(
+        112deg,
+        transparent 36%,
+        rgba(255, 255, 255, 0.22) 47%,
+        rgba(255, 255, 255, 0.48) 50%,
+        rgba(255, 255, 255, 0.22) 53%,
+        transparent 64%
+      );
+      animation: luxuryGlint 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes luxuryGlint {
+      0%, 100% { transform: translateX(-20%) translateY(-6%); }
+      50% { transform: translateX(20%) translateY(6%); }
+    }
+
+    .luxury-crystal-frame {
+      position: relative;
+      z-index: 2;
+      max-width: 470px;
+      width: 100%;
+      padding: 48px 32px;
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.48), rgba(235, 249, 255, 0.24));
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 26px 60px rgba(8, 52, 94, 0.22),
+        0 2px 0 rgba(255, 255, 255, 0.95) inset,
+        0 -10px 26px rgba(32, 128, 196, 0.16) inset;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .luxury-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: rgba(10, 56, 98, 0.78);
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: luxeFade 1.2s ease forwards;
+    }
+
+    .hubby-hero {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.4rem, 10vw, 4.9rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 2px;
+      color: #062f56;
+      text-shadow: 0 2px 16px rgba(255, 255, 255, 0.95);
+      opacity: 0;
+      animation: luxeFade 1.4s ease 0.25s forwards;
+    }
+
+    .gold-rule {
+      width: 64px;
+      height: 1px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(212, 175, 55, 0.75), rgba(255, 255, 255, 0.95), transparent);
+      opacity: 0;
+      animation: luxeFade 1.2s ease 0.6s forwards;
+    }
+
+    .crush-prompt {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #0b3c69;
+      line-height: 1.55;
+      opacity: 0;
+      animation: luxeFade 1.4s ease 0.8s forwards;
+    }
+
+    .btn-luxe-yes {
+      position: relative;
+      z-index: 5;
+      margin-top: 30px;
+      padding: 15px 46px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1f8ce0 0%, #0c5596 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow:
+        0 14px 28px rgba(10, 68, 122, 0.34),
+        0 1px 0 rgba(255, 255, 255, 0.75) inset;
+      opacity: 0;
+      animation: luxeFade 1.2s ease 1.3s forwards;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-luxe-yes:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(10, 68, 122, 0.42);
+    }
+
+    .btn-luxe-yes:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    /* ================= SKY SANCTUARY (PAGES 2 & 3) ================= */
+    #skyWorld {
+      display: none;
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background: linear-gradient(180deg, #4da6f7 0%, #84c7ff 46%, #c6e6ff 84%, #ebf7ff 100%);
+      padding: 40px 18px 76px;
+    }
+
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sanctuary-wrap {
+      position: relative;
+      z-index: 6;
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ================= PAGE 2: EDITORIAL HEATHER TRIBUTE ================= */
+    #page2 {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .portrait-mat {
+      position: relative;
+      width: 262px;
+      height: 314px;
+      padding: 10px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(224, 244, 255, 0.48));
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 22px 46px rgba(9, 53, 97, 0.22),
+        0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      margin-bottom: 30px;
+      overflow: hidden;
+      opacity: 0;
+      animation: portraitRise 1.7s ease 0.2s forwards;
+    }
+
+    .portrait-mat img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .portrait-snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2.5px 2.5px at 28px 24px, #ffffff, transparent),
+        radial-gradient(2px 2px at 105px 72px, #ffffff, transparent),
+        radial-gradient(3px 3px at 190px 44px, #ffffff, transparent),
+        radial-gradient(2px 2px at 68px 168px, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 212px 218px, #ffffff, transparent),
+        radial-gradient(2px 2px at 140px 265px, #ffffff, transparent);
+      background-size: 240px 280px;
+      animation: portraitSnowDrift 5s linear infinite;
+    }
+
+    @keyframes portraitSnowDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 16px 280px; }
+    }
+
+    .editorial-letter {
+      width: 100%;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.82), rgba(240, 250, 255, 0.64));
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 34px 26px;
+      box-shadow:
+        0 18px 42px rgba(9, 56, 102, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      animation: luxeFade 1.5s ease 0.85s forwards;
+    }
+
+    .heather-banner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.65rem, 5.5vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #073c6e;
+      margin-bottom: 18px;
+    }
+
+    .prose-body {
+      font-size: 1.04rem;
+      line-height: 1.82;
+      color: #103659;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .devotion-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-style: italic;
+      font-weight: 700;
+      color: #074580;
+    }
+
+    .btn-luxe-continue {
+      position: relative;
+      z-index: 5;
+      margin-top: 30px;
+      padding: 14px 42px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1b7fd1 0%, #0a467d 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow:
+        0 14px 28px rgba(10, 70, 125, 0.3),
+        0 1px 0 rgba(255, 255, 255, 0.7) inset;
+      opacity: 0;
+      animation: luxeFade 1.3s ease 1.5s forwards;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-luxe-continue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(10, 70, 125, 0.38);
+    }
+
+    /* ================= PAGE 3: COUTURE 3D TEXT SWEATER ================= */
+    #page3 {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sweater-couture-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.85rem, 6vw, 2.55rem);
+      font-weight: 700;
+      color: #06325c;
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+      margin-bottom: 22px;
+      animation: titleBreathe 4.2s ease-in-out infinite;
+    }
+
+    @keyframes titleBreathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .couture-showcase {
+      width: 100%;
+      max-width: 440px;
+      padding: 20px 14px;
+      border-radius: 30px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(226, 245, 255, 0.42));
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 24px 50px rgba(8, 44, 82, 0.2),
+        0 1px 0 rgba(255, 255, 255, 0.92) inset;
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 26px;
+      perspective: 950px;
+    }
+
+    #sweaterCanvas {
+      width: 100%;
+      max-width: 396px;
+      height: auto;
+      opacity: 0;
+      transition: opacity 1.4s ease, transform 0.22s ease-out;
+      filter: drop-shadow(0 20px 26px rgba(4, 19, 44, 0.42));
+      transform-style: preserve-3d;
+    }
+
+    .couture-epilogue {
+      max-width: 520px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.84), rgba(242, 251, 255, 0.68));
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 24px 26px;
+      font-size: 1.06rem;
+      line-height: 1.78;
+      font-weight: 600;
+      color: #08355e;
+      box-shadow:
+        0 14px 32px rgba(10, 62, 112, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      backdrop-filter: blur(12px);
+    }
+
+    @keyframes luxeFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes portraitRise {
+      from { opacity: 0; transform: scale(0.92) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="heatherAudio" loop preload="auto">
+    <source src="heather_ring_tone.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- PAGE 1 -->
+  <section id="page1">
+    <div class="luxury-crystal-frame">
+      <div class="luxury-kicker">A Winter Note</div>
+      <h1 class="hubby-hero">hubby</h1>
+      <div class="gold-rule"></div>
+      <p class="crush-prompt">this is a message for my huge crush!! Wanna see??</p>
+      <button type="button" id="yesActionBtn" class="btn-luxe-yes">yes!</button>
+    </div>
+  </section>
+
+  <!-- SKY SANCTUARY -->
+  <main id="skyWorld">
+    <canvas id="skyCanvas"></canvas>
+
+    <div class="sanctuary-wrap">
+      <!-- PAGE 2 -->
+      <section id="page2">
+        <div class="portrait-mat">
+          <img src="Snapchat-933773584.jpg" alt="Us Together" />
+          <div class="portrait-snow"></div>
+        </div>
+
+        <div class="editorial-letter">
+          <div class="heather-banner">HAPPY HEATHER DAY HUBBY 🩵</div>
+
+          <p class="prose-body">
+            I saw you in 11th std, the prettiest boy I've ever seen. Didn't know much back then that this boy will make me fall in love hard like sudden winter snow in winter...
+          </p>
+
+          <p class="prose-body">
+            the time when I started slowly catch feelings, blushing when we make eye contact, thinking whether you think about me and hoping and wishing all day that you'll love me back were the days I truly felt like I need you this life no matter what...
+          </p>
+
+          <p class="devotion-line">Hubby, now you are my life</p>
+        </div>
+
+        <button type="button" id="continueActionBtn" class="btn-luxe-continue">Continue</button>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section id="page3">
+        <h2 class="sweater-couture-title">A sweater for the love of my life</h2>
+
+        <div class="couture-showcase" id="coutureShowcase">
+          <canvas id="sweaterCanvas" width="440" height="420"></canvas>
+        </div>
+
+        <div class="couture-epilogue">
+          This sweater is knitted with the love and care of your wife...<br />
+          <strong>I love you hubby🩵❄️🫂.</strong>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var skyInitialized = false;
+      var sweaterInitialized = false;
+      var tiltX = 0;
+      var tiltY = 0;
+
+      function revealSkyPage() {
+        try {
+          var audio = document.getElementById("heatherAudio");
+          if (audio) {
+            audio.volume = 0.85;
+            var p = audio.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () {});
+            }
+          }
+        } catch (err) {}
+
+        var page1 = document.getElementById("page1");
+        var skyWorld = document.getElementById("skyWorld");
+        var page2 = document.getElementById("page2");
+
+        if (skyWorld) skyWorld.style.display = "block";
+        if (page2) page2.style.display = "flex";
+
+        if (page1) {
+          page1.style.opacity = "0";
+          setTimeout(function () {
+            page1.style.display = "none";
+          }, 500);
+        }
+
+        if (!skyInitialized) {
+          skyInitialized = true;
+          runSkyAtmosphere();
+        }
+      }
+
+      function revealSweaterPage() {
+        var page2 = document.getElementById("page2");
+        var page3 = document.getElementById("page3");
+        var sweaterCanvas = document.getElementById("sweaterCanvas");
+
+        if (page2) page2.style.display = "none";
+        if (page3) page3.style.display = "flex";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        attachTiltControls();
+        runCouture3DSweater();
+
+        if (sweaterCanvas) {
+          setTimeout(function () {
+            sweaterCanvas.style.opacity = "1";
+          }, 80);
+        }
+      }
+
+      function attachTiltControls() {
+        var box = document.getElementById("coutureShowcase");
+        if (!box) return;
+
+        function setTiltFromPoint(clientX, clientY) {
+          var rect = box.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var nx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+          var ny = ((clientY - rect.top) / rect.height - 0.5) * 2;
+          tiltY = Math.max(-15, Math.min(15, nx * 15));
+          tiltX = Math.max(-13, Math.min(13, -ny * 13));
+        }
+
+        box.addEventListener("mousemove", function (e) {
+          setTiltFromPoint(e.clientX, e.clientY);
+        });
+
+        box.addEventListener("touchmove", function (e) {
+          if (e.touches && e.touches.length > 0) {
+            setTiltFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        box.addEventListener("mouseleave", function () {
+          tiltX = 0;
+          tiltY = 0;
+        });
+      }
+
+      function runSkyAtmosphere() {
+        var canvas = document.getElementById("skyCanvas");
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext("2d");
+
+        function syncSize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        syncSize();
+        window.addEventListener("resize", syncSize);
+
+        var flakes = [];
+        var hearts = [];
+        var i;
+
+        for (i = 0; i < 68; i++) {
+          flakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.8 + 1.2,
+            vy: Math.random() * 1.15 + 0.55,
+            vx: Math.random() * 0.65 - 0.32,
+            a: Math.random() * 0.55 + 0.35
+          });
+        }
+
+        for (i = 0; i < 24; i++) {
+          hearts.push({
+            x: Math.random() * canvas.width,
+            y: canvas.height + Math.random() * canvas.height,
+            s: Math.random() * 15 + 10,
+            vy: Math.random() * 0.95 + 0.5,
+            phase: Math.random() * Math.PI * 2,
+            a: Math.random() * 0.24 + 0.13
+          });
+        }
+
+        function drawHeart(x, y, size, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.beginPath();
+          var topCurve = size * 0.3;
+          ctx.moveTo(0, topCurve);
+          ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurve);
+          ctx.bezierCurveTo(-size / 2, (size + topCurve) / 2, 0, (size + topCurve) / 1.35, 0, size);
+          ctx.bezierCurveTo(0, (size + topCurve) / 1.35, size / 2, (size + topCurve) / 2, size / 2, topCurve);
+          ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurve);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(22, 119, 219, " + alpha + ")";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255, 255, 255, " + (alpha + 0.16) + ")";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.vy;
+            f.x += f.vx;
+            if (f.y > canvas.height) {
+              f.y = -8;
+              f.x = Math.random() * canvas.width;
+            }
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 255, 255, " + f.a + ")";
+            ctx.fill();
+          }
+
+          for (i = 0; i < hearts.length; i++) {
+            var h = hearts[i];
+            h.y -= h.vy;
+            h.phase += 0.015;
+            var hx = h.x + Math.sin(h.phase) * 16;
+            if (h.y < -35) {
+              h.y = canvas.height + 25;
+              h.x = Math.random() * canvas.width;
+            }
+            drawHeart(hx, h.y, h.s, h.a);
+          }
+
+          requestAnimationFrame(step);
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      function runCouture3DSweater() {
+        if (sweaterInitialized) return;
+        sweaterInitialized = true;
+
+        var canvas = document.getElementById("sweaterCanvas");
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext("2d");
+        var W = canvas.width;
+        var H = canvas.height;
+
+        var mask = document.createElement("canvas");
+        mask.width = W;
+        mask.height = H;
+        var mCtx = mask.getContext("2d");
+
+        mCtx.fillStyle = "#000";
+        mCtx.beginPath();
+        mCtx.moveTo(175, 52);
+        mCtx.quadraticCurveTo(220, 86, 265, 52);
+        mCtx.lineTo(328, 72);
+        mCtx.quadraticCurveTo(360, 86, 375, 130);
+        mCtx.lineTo(412, 300);
+        mCtx.quadraticCurveTo(413, 316, 396, 322);
+        mCtx.lineTo(364, 327);
+        mCtx.quadraticCurveTo(350, 327, 347, 311);
+        mCtx.lineTo(316, 176);
+        mCtx.lineTo(316, 362);
+        mCtx.quadraticCurveTo(316, 380, 29
