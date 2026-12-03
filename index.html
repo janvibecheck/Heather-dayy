@@ -44,8 +44,7 @@
       box-shadow: inset 0 0 110px rgba(255, 255, 255, 0.72);
       transition: opacity 0.45s ease;
     }
-
-    #page1::before {
+     #page1::before {
       content: "";
       position: absolute;
       inset: -35%;
@@ -186,8 +185,7 @@
       align-items: center;
       text-align: center;
     }
-
-    /* ================= PAGE 2: EDITORIAL HEATHER TRIBUTE ================= */
+        /* ================= PAGE 2: EDITORIAL HEATHER TRIBUTE ================= */
     #page2 {
       display: none;
       width: 100%;
@@ -348,7 +346,6 @@
       margin-bottom: 26px;
       perspective: 950px;
     }
-
     #sweaterCanvas {
       width: 100%;
       max-width: 396px;
@@ -447,7 +444,6 @@
       </section>
     </div>
   </main>
-
   <script>
     (function () {
       var skyOpened = false;
@@ -580,7 +576,6 @@
             a: Math.random() * 0.55 + 0.35
           });
         }
-
         for (i = 0; i < 24; i++) {
           hearts.push({
             x: Math.random() * canvas.width,
@@ -656,4 +651,146 @@
         var W = canvas.width;
         var H = canvas.height;
 
-        v
+        var mask = document.createElement("canvas");
+        mask.width = W;
+        mask.height = H;
+        var mCtx = mask.getContext("2d");
+
+        mCtx.fillStyle = "#000";
+        mCtx.beginPath();
+        mCtx.moveTo(175, 52);
+        mCtx.quadraticCurveTo(220, 86, 265, 52);
+        mCtx.lineTo(328, 72);
+        mCtx.quadraticCurveTo(360, 86, 375, 130);
+        mCtx.lineTo(412, 300);
+        mCtx.quadraticCurveTo(413, 316, 396, 322);
+        mCtx.lineTo(364, 327);
+        mCtx.quadraticCurveTo(350, 327, 347, 311);
+        mCtx.lineTo(316, 176);
+        mCtx.lineTo(316, 362);
+        mCtx.quadraticCurveTo(316, 380, 298, 380);
+        mCtx.lineTo(142, 380);
+        mCtx.quadraticCurveTo(124, 380, 124, 362);
+        mCtx.lineTo(124, 176);
+        mCtx.lineTo(93, 311);
+        mCtx.quadraticCurveTo(90, 327, 76, 327);
+        mCtx.lineTo(44, 322);
+        mCtx.quadraticCurveTo(27, 316, 28, 300);
+        mCtx.lineTo(65, 130);
+        mCtx.quadraticCurveTo(80, 86, 112, 72);
+        mCtx.closePath();
+        mCtx.fill();
+
+        var data = mCtx.getImageData(0, 0, W, H).data;
+        var phrase = "I love you hubby ";
+        var stitches = [];
+        var stepX = 6.2;
+        var stepY = 7.8;
+        var idx = 0;
+
+        for (var y = 48; y < 386; y += stepY) {
+          var row = Math.floor(y / stepY);
+          var isRib = (y > 350) || (y > 296 && (row % 2 === 0));
+
+          for (var x = 24; x < 416; x += stepX) {
+            var px = Math.floor(x);
+            var py = Math.floor(y);
+            if (data[(py * W + px) * 4 + 3] > 128) {
+              var ch = phrase[idx % phrase.length];
+              idx++;
+
+              var centerX = (x < 124) ? 76 : (x > 316) ? 364 : 220;
+              var halfW = (x < 124 || x > 316) ? 50 : 98;
+              var normX = Math.max(-0.95, Math.min(0.95, (x - centerX) / halfW));
+              var depthZ = Math.sqrt(Math.max(0.08, 1 - normX * normX));
+
+              stitches.push({
+                x: x,
+                y: y,
+                row: row,
+                isRib: isRib,
+                ch: ch,
+                depthZ: depthZ,
+                phase: (x * 0.03) + (y * 0.025)
+              });
+            }
+          }
+        }
+        var t0 = performance.now();
+
+        function render(now) {
+          var t = (now - t0) * 0.001;
+          ctx.clearRect(0, 0, W, H);
+
+          var breath = 1 + Math.sin(t * 1.65) * 0.018;
+          var swayX = Math.sin(t * 1.05) * 4.5 + tiltY * 0.45;
+          var swayY = Math.cos(t * 1.35) * 3.0 + tiltX * 0.35;
+
+          canvas.style.transform =
+            "rotateX(" + (tiltX + Math.sin(t * 1.1) * 2.2).toFixed(2) + "deg) " +
+            "rotateY(" + (tiltY + Math.cos(t * 1.2) * 3.5).toFixed(2) + "deg) " +
+            "scale(" + breath.toFixed(4) + ")";
+
+          ctx.font = 'bold 7.4px "Plus Jakarta Sans", monospace';
+          ctx.textBaseline = "middle";
+
+          for (var i = 0; i < stitches.length; i++) {
+            var st = stitches[i];
+            var w1 = Math.sin(st.x * 0.22 + (st.row % 2) * Math.PI + t * 2.0);
+            var sx = st.x + swayX * (1.25 - st.depthZ * 0.45) + w1 * 0.8 - 1.6;
+            var sy = st.y + swayY * (1.25 - st.depthZ * 0.45) + Math.sin(t * 1.9 + st.phase) * 0.7 + 1.8;
+
+            ctx.fillStyle = "rgba(5, 20, 44, 0.72)";
+            ctx.fillText(st.ch, sx, sy);
+          }
+
+          for (var j = 0; j < stitches.length; j++) {
+            var s = stitches[j];
+            var knitWave = Math.sin(s.x * 0.22 + (s.row % 2) * Math.PI + t * 2.0);
+            var shimmer = 0.5 + 0.5 * Math.sin(t * 2.3 - s.y * 0.025 + s.x * 0.015);
+            var fx = s.x + swayX * (0.65 + s.depthZ * 0.45) + knitWave * 0.7;
+            var fy = s.y + swayY * (0.65 + s.depthZ * 0.45) + Math.sin(t * 1.9 + s.phase) * 0.6;
+
+            if (s.isRib) {
+              ctx.fillStyle = (Math.floor(s.x / 6) % 2 === 0) ? "#061a38" : "#15468a";
+            } else if (shimmer > 0.85 && s.depthZ > 0.65) {
+              ctx.fillStyle = "#4890e0";
+            } else if (knitWave > 0.32 && s.depthZ > 0.45) {
+              ctx.fillStyle = "#1b55a8";
+            } else if (knitWave < -0.32 || s.depthZ < 0.35) {
+              ctx.fillStyle = "#051630";
+            } else {
+              ctx.fillStyle = "#0d3570";
+            }
+
+            ctx.save();
+            ctx.translate(fx, fy);
+            ctx.rotate((s.row % 2 === 0 ? 1 : -1) * 0.14 + Math.sin(t * 1.7 + s.phase) * 0.03);
+            ctx.fillText(s.ch, 0, 0);
+            ctx.restore();
+          }
+
+          requestAnimationFrame(render);
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      function handleDocumentAction(e) {
+        var target = e.target;
+        if (!target || typeof target.closest !== "function") return;
+
+        if (target.closest("#yesActionBtn")) {
+          revealSkyPage();
+        } else if (target.closest("#continueActionBtn")) {
+          revealSweaterPage();
+        }
+      }
+
+      document.addEventListener("click", handleDocumentAction, false);
+      document.addEventListener("touchend", handleDocumentAction, { passive: true });
+    })();
+  </script>
+</body>
+</html>
+    
