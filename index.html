@@ -42,13 +42,15 @@
         radial-gradient(circle at 82% 82%, rgba(214, 245, 255, 0.55) 0%, rgba(255, 255, 255, 0) 46%),
         linear-gradient(165deg, #79cef9 0%, #5ebcf2 52%, #47a9e6 100%);
       box-shadow: inset 0 0 110px rgba(255, 255, 255, 0.72);
-      transition: opacity 0.65s ease;
+      transition: opacity 0.45s ease;
     }
 
     #page1::before {
       content: "";
       position: absolute;
       inset: -35%;
+      z-index: 1;
+      pointer-events: none;
       background: linear-gradient(
         112deg,
         transparent 36%,
@@ -58,7 +60,6 @@
         transparent 64%
       );
       animation: luxuryGlint 7s ease-in-out infinite;
-      pointer-events: none;
     }
 
     @keyframes luxuryGlint {
@@ -68,7 +69,7 @@
 
     .luxury-crystal-frame {
       position: relative;
-      z-index: 2;
+      z-index: 5;
       max-width: 470px;
       width: 100%;
       padding: 48px 32px;
@@ -91,7 +92,7 @@
       color: rgba(10, 56, 98, 0.78);
       margin-bottom: 10px;
       opacity: 0;
-      animation: luxeFade 1.2s ease forwards;
+      animation: luxeFade 1.1s ease forwards;
     }
 
     .hubby-hero {
@@ -103,7 +104,7 @@
       color: #062f56;
       text-shadow: 0 2px 16px rgba(255, 255, 255, 0.95);
       opacity: 0;
-      animation: luxeFade 1.4s ease 0.25s forwards;
+      animation: luxeFade 1.3s ease 0.2s forwards;
     }
 
     .gold-rule {
@@ -112,7 +113,7 @@
       margin: 18px auto;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(212, 175, 55, 0.75), rgba(255, 255, 255, 0.95), transparent);
       opacity: 0;
-      animation: luxeFade 1.2s ease 0.6s forwards;
+      animation: luxeFade 1.1s ease 0.5s forwards;
     }
 
     .crush-prompt {
@@ -121,12 +122,12 @@
       color: #0b3c69;
       line-height: 1.55;
       opacity: 0;
-      animation: luxeFade 1.4s ease 0.8s forwards;
+      animation: luxeFade 1.3s ease 0.7s forwards;
     }
 
     .btn-luxe-yes {
       position: relative;
-      z-index: 5;
+      z-index: 10;
       margin-top: 30px;
       padding: 15px 46px;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -138,11 +139,12 @@
       border: 1.5px solid rgba(255, 255, 255, 0.92);
       border-radius: 16px;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow:
         0 14px 28px rgba(10, 68, 122, 0.34),
         0 1px 0 rgba(255, 255, 255, 0.75) inset;
       opacity: 0;
-      animation: luxeFade 1.2s ease 1.3s forwards;
+      animation: luxeFade 1.1s ease 1.1s forwards;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -280,7 +282,7 @@
 
     .btn-luxe-continue {
       position: relative;
-      z-index: 5;
+      z-index: 10;
       margin-top: 30px;
       padding: 14px 42px;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -292,6 +294,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.92);
       border-radius: 16px;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow:
         0 14px 28px rgba(10, 70, 125, 0.3),
         0 1px 0 rgba(255, 255, 255, 0.7) inset;
@@ -447,12 +450,17 @@
 
   <script>
     (function () {
+      var skyOpened = false;
+      var sweaterOpened = false;
       var skyInitialized = false;
       var sweaterInitialized = false;
       var tiltX = 0;
       var tiltY = 0;
 
       function revealSkyPage() {
+        if (skyOpened) return;
+        skyOpened = true;
+
         try {
           var audio = document.getElementById("heatherAudio");
           if (audio) {
@@ -468,14 +476,16 @@
         var skyWorld = document.getElementById("skyWorld");
         var page2 = document.getElementById("page2");
 
-        if (skyWorld) skyWorld.style.display = "block";
-        if (page2) page2.style.display = "flex";
-
+        if (skyWorld) {
+          skyWorld.style.setProperty("display", "block", "important");
+        }
+        if (page2) {
+          page2.style.setProperty("display", "flex", "important");
+        }
         if (page1) {
-          page1.style.opacity = "0";
-          setTimeout(function () {
-            page1.style.display = "none";
-          }, 500);
+          page1.style.setProperty("opacity", "0", "important");
+          page1.style.setProperty("pointer-events", "none", "important");
+          page1.style.setProperty("display", "none", "important");
         }
 
         if (!skyInitialized) {
@@ -485,14 +495,26 @@
       }
 
       function revealSweaterPage() {
+        if (sweaterOpened) return;
+        sweaterOpened = true;
+
         var page2 = document.getElementById("page2");
         var page3 = document.getElementById("page3");
         var sweaterCanvas = document.getElementById("sweaterCanvas");
 
-        if (page2) page2.style.display = "none";
-        if (page3) page3.style.display = "flex";
+        if (page2) {
+          page2.style.setProperty("display", "none", "important");
+        }
+        if (page3) {
+          page3.style.setProperty("display", "flex", "important");
+        }
 
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        try {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+
         attachTiltControls();
         runCouture3DSweater();
 
@@ -634,21 +656,4 @@
         var W = canvas.width;
         var H = canvas.height;
 
-        var mask = document.createElement("canvas");
-        mask.width = W;
-        mask.height = H;
-        var mCtx = mask.getContext("2d");
-
-        mCtx.fillStyle = "#000";
-        mCtx.beginPath();
-        mCtx.moveTo(175, 52);
-        mCtx.quadraticCurveTo(220, 86, 265, 52);
-        mCtx.lineTo(328, 72);
-        mCtx.quadraticCurveTo(360, 86, 375, 130);
-        mCtx.lineTo(412, 300);
-        mCtx.quadraticCurveTo(413, 316, 396, 322);
-        mCtx.lineTo(364, 327);
-        mCtx.quadraticCurveTo(350, 327, 347, 311);
-        mCtx.lineTo(316, 176);
-        mCtx.lineTo(316, 362);
-        mCtx.quadraticCurveTo(316, 380, 29
+        v
